@@ -92,6 +92,68 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .cd-name{font-family:var(--f1);font-size:.78rem;font-weight:700;color:var(--ac);margin-bottom:2px}
 .cd-kw{font-size:.55rem;color:var(--m);line-height:1.3;text-align:center}
 
+/* ── 逐张翻牌 Tarot ── */
+.draw-q{font-family:var(--f1);color:var(--t);font-size:.9rem;margin-bottom:6px;padding-left:10px;border-left:2px solid var(--ad)}
+.draw-hint{font-size:.7rem;color:var(--m);letter-spacing:.05em;margin-bottom:16px}
+.draw-ctrl{display:flex;gap:10px;justify-content:center;margin:-6px 0 20px;flex-wrap:wrap}
+.tcard{width:112px;height:172px;perspective:900px;cursor:pointer;opacity:0;transform:translateY(30px) rotateY(-25deg);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.tcard.dealt{opacity:1;transform:translateY(0) rotateY(0)}
+.tcard:hover{transform:translateY(-6px)}
+.tcard.dealt:hover{transform:translateY(-6px)}
+.tcard-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.4,.05,.2,1)}
+.tcard.revealed .tcard-inner{transform:rotateY(180deg)}
+.tcard-back,.tcard-front{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* 牌背 */
+.tcard-back{background:repeating-linear-gradient(45deg,#141420,#141420 6px,#181828 6px,#181828 12px);border:1px solid var(--ad);box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.tcard-back::before{content:'';position:absolute;inset:7px;border:1px solid rgba(201,162,77,.22);border-radius:4px}
+.tcb-mark{font-size:2rem;color:var(--ac);opacity:.55;text-shadow:0 0 18px rgba(201,162,77,.4)}
+.tcb-title{font-family:var(--f3);font-size:.5rem;letter-spacing:.18em;color:var(--ad);margin-top:8px}
+.tcb-sub{font-family:var(--f1);font-size:.55rem;color:var(--m);margin-top:3px;letter-spacing:.1em}
+/* 牌面 —— 花色配色 */
+.tcard-front{transform:rotateY(180deg);background:linear-gradient(160deg,#1c1c2b,#0e0e18);border:1px solid var(--ad);text-align:center;padding:8px 5px}
+.tcard-front::after{content:'';position:absolute;inset:5px;border:1px solid rgba(201,162,77,.14);border-radius:4px;pointer-events:none}
+.suite-major .tcard-front{background:linear-gradient(160deg,#2a2318,#12100c);border-color:#c9a24d}
+.suite-wands .tcard-front{background:linear-gradient(160deg,#2b1a14,#140c0a);border-color:#b8623c}
+.suite-cups .tcard-front{background:linear-gradient(160deg,#14242e,#0a141a);border-color:#4a80b4}
+.suite-swords .tcard-front{background:linear-gradient(160deg,#222630,#0d1015);border-color:#8a9bb0}
+.suite-pentacles .tcard-front{background:linear-gradient(160deg,#1e2a1c,#0d120c);border-color:#6a9e5e}
+.tcf-num{position:absolute;top:9px;left:11px;font-family:var(--f3);font-size:.7rem;color:var(--ad)}
+.tcf-pos{position:absolute;top:9px;right:9px;font-size:.5rem;color:var(--m);font-family:var(--f1)}
+.tcf-icon{font-size:2.6rem;line-height:1;margin:18px 0 10px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.tcf-name{font-family:var(--f1);font-size:.86rem;font-weight:700;color:var(--ac);letter-spacing:.06em}
+.tcf-kw{font-size:.54rem;color:var(--m);line-height:1.35;margin-top:5px;padding:0 3px}
+.tcf-rev{position:absolute;bottom:9px;font-size:.5rem;color:#d0705a;letter-spacing:.15em;border:1px solid rgba(208,112,90,.4);padding:1px 7px;border-radius:2px}
+.tcard-front.is-rev .tcf-icon{transform:rotate(180deg);opacity:.85}
+.draw-reading{margin-top:6px}
+.draw-reading-title{font-family:var(--f1);font-size:1rem;color:var(--ac);letter-spacing:.08em;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+
+/* ── 牌库手动抽牌 ── */
+.deck-note{font-size:.72rem;color:var(--m);text-align:center;line-height:1.7;margin-bottom:14px}
+.deck-note b{color:var(--ac);font-family:var(--f3);font-weight:600}
+.slot-row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:0 auto 22px;min-height:176px;perspective:1000px}
+.slot{width:112px;height:172px;position:relative;transform-style:preserve-3d}
+.slot-empty{width:100%;height:100%;border:1px dashed var(--bd);border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ad);opacity:.55}
+.slot-empty .se-ic{font-size:1.5rem;margin-bottom:8px;opacity:.7}
+.slot-empty .se-lb{font-size:.62rem;font-family:var(--f1);letter-spacing:.08em}
+.slot-card{width:100%;height:100%;position:relative;opacity:0;transform:rotateY(-90deg) scale(.9);transition:opacity .45s ease,transform .65s cubic-bezier(.34,.05,.2,1);transform-style:preserve-3d}
+.slot-card.in{opacity:1;transform:rotateY(0) scale(1)}
+.slot-card .tcard-front{inset:0;transform:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.deck-wrap{margin:0 -6px 8px}
+.deck-hint{text-align:center;font-size:.66rem;color:var(--ad);letter-spacing:.08em;margin-bottom:8px}
+.deck-scroll{overflow-x:auto;overflow-y:hidden;padding:12px 8px 20px;scrollbar-width:thin;scrollbar-color:var(--ad) transparent;-webkit-overflow-scrolling:touch}
+.deck-scroll::-webkit-scrollbar{height:6px}
+.deck-scroll::-webkit-scrollbar-track{background:transparent}
+.deck-scroll::-webkit-scrollbar-thumb{background:rgba(201,162,77,.4);border-radius:3px}
+.deck-row{display:flex;gap:9px;width:max-content;margin:0 auto}
+.deck-card{width:64px;height:100px;flex:0 0 64px;position:relative;cursor:pointer;transition:transform .22s ease,opacity .3s ease;touch-action:pan-x}
+.deck-card:hover{transform:translateY(-8px)}
+.deck-card .dc-back{position:relative;width:100%;height:100%;border-radius:5px;background:repeating-linear-gradient(45deg,#141420,#141420 5px,#191929 5px,#191929 10px);border:1px solid var(--ad);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.deck-card .dc-back::before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,162,77,.2);border-radius:3px}
+.deck-card .dc-mark{font-size:1.1rem;color:var(--ac);opacity:.55}
+.deck-card .dc-num{font-family:var(--f3);font-size:.5rem;color:var(--ad);margin-top:6px;opacity:.75}
+.deck-card.picked{opacity:.16;pointer-events:none;transform:translateY(6px) scale(.94)}
+.deck-card.picked .dc-back{filter:grayscale(1)}
+
 /* Interpretation card */
 .ic-grid{display:grid;gap:10px;margin-bottom:24px}
 .ic-card{background:var(--sf);border:1px solid var(--bd);padding:16px;display:flex;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s,border-color .3s}
@@ -167,6 +229,16 @@ body::before{content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
 .tab{padding:8px 10px;font-size:.72rem}
 .ic-card{flex-direction:column;gap:8px;padding:12px}
 .ic-l{width:auto;display:flex;align-items:center;gap:8px}
+.tcard{width:88px;height:136px}
+.tcf-icon{font-size:2rem;margin:14px 0 8px}
+.tcf-name{font-size:.72rem}
+.card-fan{gap:8px}
+.slot{width:88px;height:136px}
+.slot-row{gap:9px;min-height:140px}
+.slot-empty .se-ic{font-size:1.2rem}
+.deck-card{width:56px;height:88px;flex-basis:56px}
+.deck-row{gap:7px}
+.deck-note{font-size:.66rem}
 }
 </style>
 </head>
@@ -269,7 +341,7 @@ const MODS = [
  promptEp:'/divination/xiaoliuren/prompt',
  promptBody(f,q){return{question:q||'请起课',responseMode:'summary'}}},
 
-{id:'tl',cat:'卡牌',name:'塔罗牌',icon:'🃏',ep:'/divination/tarot',
+{id:'tl',cat:'卡牌',name:'塔罗牌',icon:'🃏',ep:'/divination/tarot',cards:true,
  fields:[qF,{id:'s',label:'牌阵',type:'select',opts:[{v:'single',l:'单牌'},{v:'three',l:'三牌'},{v:'love',l:'爱情'},{v:'career',l:'事业'},{v:'celtic',l:'凯尔特十字'},{v:'decision',l:'抉择'}],def:'three'}],
  body(f){return{spreadType:f.s||'three'}},
  promptEp:'/divination/tarot/prompt',
@@ -292,28 +364,84 @@ const MODS = [
 //  CARD DATABASES
 // ═══════════════════════════════
 const TAROT_DB = {
-'愚者':{i:'🤡',kw:'新生·冒险·自由',t:'新的旅程即将开始，以赤子之心面对未知。'},
-'魔术师':{i:'🎩',kw:'创造·意志·资源',t:'你拥有实现目标所需的一切资源，集中意志。'},
-'女祭司':{i:'🌙',kw:'直觉·神秘·潜意识',t:'倾听内心深处的声音，答案在直觉之中。'},
-'皇后':{i:'👑',kw:'丰盛·母性·自然',t:'充满创造力和滋养力量的时期。'},
-'皇帝':{i:'🏛️',kw:'权威·结构·稳定',t:'建立秩序和规则，以坚定意志掌控局面。'},
-'教皇':{i:'📿',kw:'传统·指导·信仰',t:'遵循传统智慧，寻求导师指引。'},
-'恋人':{i:'💕',kw:'爱情·选择·和谐',t:'面临重要的感情选择，跟随内心。'},
-'战车':{i:'⚔️',kw:'胜利·意志·前进',t:'以坚定意志冲破障碍，胜利在前方。'},
-'力量':{i:'🦁',kw:'勇气·耐心·内在',t:'以柔克刚，用内心勇气驯服困难。'},
-'隐者':{i:'🏔️',kw:'内省·独处·智慧',t:'远离喧嚣独自沉思，获得深刻智慧。'},
-'命运之轮':{i:'🎡',kw:'转机·命运·循环',t:'命运之轮正在转动，变化即将到来。'},
-'正义':{i:'⚖️',kw:'公正·真相·因果',t:'真相终将大白，做出公正判断。'},
-'倒吊人':{i:'🔮',kw:'牺牲·换位·放下',t:'换个角度看问题，暂时的放下带来新领悟。'},
-'死神':{i:'💀',kw:'结束·转化·新生',t:'一个阶段终结，这是重生的必经之路。'},
-'节制':{i:'🏺',kw:'平衡·调和·耐心',t:'在对立中寻找平衡，不急不躁。'},
-'恶魔':{i:'😈',kw:'诱惑·束缚·物质',t:'警惕物质和欲望的束缚。'},
-'塔':{i:'🗼',kw:'突变·崩塌·觉醒',t:'旧有结构突然崩塌，是净化和觉醒的开始。'},
-'星星':{i:'⭐',kw:'希望·灵感·疗愈',t:'星光照亮黑暗，充满希望和灵感。'},
-'月亮':{i:'🌙',kw:'幻象·潜意识·迷惑',t:'不要被表象迷惑，深入潜意识寻找真相。'},
-'太阳':{i:'☀️',kw:'成功·快乐·光明',t:'阳光普照，成功和快乐正在降临。'},
-'审判':{i:'📯',kw:'觉醒·重生·召唤',t:'听从内心更高的召唤，觉醒时刻到来。'},
-'世界':{i:'🌍',kw:'完成·圆满·成就',t:'一个伟大循环即将完成，收获圆满。'}
+  '愚者':{id:1,s:'major',i:'🤡',kw:'新生·冒险·自由',t:'新的旅程即将开始，以赤子之心面对未知。'},
+  '魔术师':{id:2,s:'major',i:'🎩',kw:'创造·意志·资源',t:'你拥有实现目标所需的一切资源，集中意志。'},
+  '女祭司':{id:3,s:'major',i:'🌙',kw:'直觉·神秘·潜意识',t:'倾听内心深处的声音，答案在直觉之中。'},
+  '女皇':{id:4,s:'major',i:'👑',kw:'丰饶·母性·创造力',t:'充满创造力与滋养力量的丰盛时期。'},
+  '皇帝':{id:5,s:'major',i:'🏛️',kw:'权威·结构·稳定',t:'建立秩序和规则，以坚定意志掌控局面。'},
+  '教皇':{id:6,s:'major',i:'📿',kw:'传统·指导·信仰',t:'遵循传统智慧，寻求导师指引。'},
+  '恋人':{id:7,s:'major',i:'💕',kw:'爱情·选择·和谐',t:'面临重要的感情选择，跟随内心。'},
+  '战车':{id:8,s:'major',i:'⚔️',kw:'胜利·意志·前进',t:'以坚定意志冲破障碍，胜利在前方。'},
+  '力量':{id:9,s:'major',i:'🦁',kw:'勇气·耐心·内在',t:'以柔克刚，用内心勇气驯服困难。'},
+  '隐士':{id:10,s:'major',i:'🏔️',kw:'内省·寻找·智慧',t:'远离喧嚣独自沉思，获得深刻智慧。'},
+  '命运之轮':{id:11,s:'major',i:'🎡',kw:'转机·命运·循环',t:'命运之轮正在转动，变化即将到来。'},
+  '正义':{id:12,s:'major',i:'⚖️',kw:'公正·真相·因果',t:'真相终将大白，做出公正判断。'},
+  '倒吊人':{id:13,s:'major',i:'🔮',kw:'牺牲·换位·放下',t:'换个角度看问题，暂时的放下带来新领悟。'},
+  '死神':{id:14,s:'major',i:'💀',kw:'结束·转化·新生',t:'一个阶段终结，这是重生的必经之路。'},
+  '节制':{id:15,s:'major',i:'🏺',kw:'平衡·调和·耐心',t:'在对立中寻找平衡，不急不躁。'},
+  '恶魔':{id:16,s:'major',i:'😈',kw:'诱惑·束缚·物质',t:'警惕物质和欲望的束缚。'},
+  '塔':{id:17,s:'major',i:'🗼',kw:'突变·崩塌·觉醒',t:'旧有结构突然崩塌，是净化和觉醒的开始。'},
+  '星星':{id:18,s:'major',i:'⭐',kw:'希望·灵感·疗愈',t:'星光照亮黑暗，充满希望和灵感。'},
+  '月亮':{id:19,s:'major',i:'🌙',kw:'幻象·潜意识·迷惑',t:'不要被表象迷惑，深入潜意识寻找真相。'},
+  '太阳':{id:20,s:'major',i:'☀️',kw:'成功·快乐·光明',t:'阳光普照，成功和快乐正在降临。'},
+  '审判':{id:21,s:'major',i:'📯',kw:'觉醒·重生·召唤',t:'听从内心更高的召唤，觉醒时刻到来。'},
+  '世界':{id:22,s:'major',i:'🌍',kw:'完成·圆满·成就',t:'一个伟大循环即将完成，收获圆满。'},
+  '权杖王牌':{id:23,s:'wands',i:'🪄',kw:'新机会·创造力·灵感',t:'起点、种子与新机会：新机会、创造力、灵感。'},
+  '权杖二':{id:24,s:'wands',i:'🪄',kw:'计划·未来·个人力量',t:'数字二的发展阶段：计划、未来、个人力量。'},
+  '权杖三':{id:25,s:'wands',i:'🪄',kw:'扩张·远见·领导力',t:'数字三的发展阶段：扩张、远见、领导力。'},
+  '权杖四':{id:26,s:'wands',i:'🪄',kw:'庆祝·和谐·家庭',t:'数字四的发展阶段：庆祝、和谐、家庭。'},
+  '权杖五':{id:27,s:'wands',i:'🪄',kw:'冲突·竞争·分歧',t:'数字五的发展阶段：冲突、竞争、分歧。'},
+  '权杖六':{id:28,s:'wands',i:'🪄',kw:'胜利·公众认可·进步',t:'数字六的发展阶段：胜利、公众认可、进步。'},
+  '权杖七':{id:29,s:'wands',i:'🪄',kw:'挑战·坚持·防御',t:'数字七的发展阶段：挑战、坚持、防御。'},
+  '权杖八':{id:30,s:'wands',i:'🪄',kw:'快速行动·急速·消息',t:'数字八的发展阶段：快速行动、急速、消息。'},
+  '权杖九':{id:31,s:'wands',i:'🪄',kw:'坚韧·毅力·最后防线',t:'数字九的发展阶段：坚韧、毅力、最后防线。'},
+  '权杖十':{id:32,s:'wands',i:'🪄',kw:'负担·责任·努力',t:'数字十的发展阶段：负担、责任、努力。'},
+  '权杖侍者':{id:33,s:'wands',i:'🧑‍🌾',kw:'热情·探索·信使',t:'学习、消息与初步尝试：热情、探索、信使。'},
+  '权杖骑士':{id:34,s:'wands',i:'🐎',kw:'能量·激情·行动',t:'推进方式、行动节奏与过程：能量、激情、行动。'},
+  '权杖王后':{id:35,s:'wands',i:'👸',kw:'自信·魅力·独立',t:'内在掌握、成熟表达与照顾：自信、魅力、独立。'},
+  '权杖国王':{id:36,s:'wands',i:'🤴',kw:'领导力·远见·权威',t:'外在掌握、责任与决策：领导力、远见、权威。'},
+  '圣杯王牌':{id:37,s:'cups',i:'🏆',kw:'新感情·爱·创造力',t:'起点、种子与新机会：新感情、爱、创造力。'},
+  '圣杯二':{id:38,s:'cups',i:'🏆',kw:'结合·伙伴·吸引',t:'数字二的发展阶段：结合、伙伴、吸引。'},
+  '圣杯三':{id:39,s:'cups',i:'🏆',kw:'庆祝·友谊·社群',t:'数字三的发展阶段：庆祝、友谊、社群。'},
+  '圣杯四':{id:40,s:'cups',i:'🏆',kw:'冷漠·沉思·重评',t:'数字四的发展阶段：冷漠、沉思、重评。'},
+  '圣杯五':{id:41,s:'cups',i:'🏆',kw:'失落·悲伤·失望',t:'数字五的发展阶段：失落、悲伤、失望。'},
+  '圣杯六':{id:42,s:'cups',i:'🏆',kw:'怀旧·童年·重逢',t:'数字六的发展阶段：怀旧、童年、重逢。'},
+  '圣杯七':{id:43,s:'cups',i:'🏆',kw:'幻想·选择·白日梦',t:'数字七的发展阶段：幻想、选择、白日梦。'},
+  '圣杯八':{id:44,s:'cups',i:'🏆',kw:'放弃·前行·寻找',t:'数字八的发展阶段：放弃、前行、寻找。'},
+  '圣杯九':{id:45,s:'cups',i:'🏆',kw:'满足·愿望成真·舒适',t:'数字九的发展阶段：满足、愿望成真、舒适。'},
+  '圣杯十':{id:46,s:'cups',i:'🏆',kw:'和谐·家庭·幸福',t:'数字十的发展阶段：和谐、家庭、幸福。'},
+  '圣杯侍者':{id:47,s:'cups',i:'🧑‍🎨',kw:'创意·直觉·信使',t:'学习、消息与初步尝试：创意、直觉、信使。'},
+  '圣杯骑士':{id:48,s:'cups',i:'🦄',kw:'浪漫·魅力·想象',t:'推进方式、行动节奏与过程：浪漫、魅力、想象。'},
+  '圣杯王后':{id:49,s:'cups',i:'👸',kw:'同情·平静·直觉',t:'内在掌握、成熟表达与照顾：同情、平静、直觉。'},
+  '圣杯国王':{id:50,s:'cups',i:'🤴',kw:'情绪成熟·控制·慈悲',t:'外在掌握、责任与决策：情绪成熟、控制、慈悲。'},
+  '宝剑王牌':{id:51,s:'swords',i:'⚔️',kw:'清晰·真理·新想法',t:'起点、种子与新机会：清晰、真理、新想法。'},
+  '宝剑二':{id:52,s:'swords',i:'⚔️',kw:'僵局·逃避·艰难选择',t:'数字二的发展阶段：僵局、逃避、艰难选择。'},
+  '宝剑三':{id:53,s:'swords',i:'⚔️',kw:'心碎·悲伤·真相',t:'数字三的发展阶段：心碎、悲伤、真相。'},
+  '宝剑四':{id:54,s:'swords',i:'⚔️',kw:'休息·休战·沉思',t:'数字四的发展阶段：休息、休战、沉思。'},
+  '宝剑五':{id:55,s:'swords',i:'⚔️',kw:'冲突·失败·不光彩的胜利',t:'数字五的发展阶段：冲突、失败、不光彩的胜利。'},
+  '宝剑六':{id:56,s:'swords',i:'⚔️',kw:'过渡·前行·解脱',t:'数字六的发展阶段：过渡、前行、解脱。'},
+  '宝剑七':{id:57,s:'swords',i:'⚔️',kw:'欺骗·策略·不诚实',t:'数字七的发展阶段：欺骗、策略、不诚实。'},
+  '宝剑八':{id:58,s:'swords',i:'⚔️',kw:'限制·孤立·自我束缚',t:'数字八的发展阶段：限制、孤立、自我束缚。'},
+  '宝剑九':{id:59,s:'swords',i:'⚔️',kw:'焦虑·噩梦·恐惧',t:'数字九的发展阶段：焦虑、噩梦、恐惧。'},
+  '宝剑十':{id:60,s:'swords',i:'⚔️',kw:'终结·背叛·谷底',t:'数字十的发展阶段：终结、背叛、谷底。'},
+  '宝剑侍者':{id:61,s:'swords',i:'🕵️',kw:'好奇·警惕·信使',t:'学习、消息与初步尝试：好奇、警惕、信使。'},
+  '宝剑骑士':{id:62,s:'swords',i:'🐎',kw:'野心·仓促·行动',t:'推进方式、行动节奏与过程：野心、仓促、行动。'},
+  '宝剑王后':{id:63,s:'swords',i:'👸',kw:'独立·清晰·智慧',t:'内在掌握、成熟表达与照顾：独立、清晰、智慧。'},
+  '宝剑国王':{id:64,s:'swords',i:'🤴',kw:'权威·真理·智力',t:'外在掌握、责任与决策：权威、真理、智力。'},
+  '钱币王牌':{id:65,s:'pentacles',i:'🪙',kw:'机会·繁荣·新事业',t:'起点、种子与新机会：机会、繁荣、新事业。'},
+  '钱币二':{id:66,s:'pentacles',i:'🪙',kw:'平衡·适应·变化',t:'数字二的发展阶段：平衡、适应、变化。'},
+  '钱币三':{id:67,s:'pentacles',i:'🪙',kw:'团队合作·技艺·品质',t:'数字三的发展阶段：团队合作、技艺、品质。'},
+  '钱币四':{id:68,s:'pentacles',i:'🪙',kw:'占有·控制·稳定',t:'数字四的发展阶段：占有、控制、稳定。'},
+  '钱币五':{id:69,s:'pentacles',i:'🪙',kw:'贫困·逆境·孤立',t:'数字五的发展阶段：贫困、逆境、孤立。'},
+  '钱币六':{id:70,s:'pentacles',i:'🪙',kw:'慷慨·慈善·分享',t:'数字六的发展阶段：慷慨、慈善、分享。'},
+  '钱币七':{id:71,s:'pentacles',i:'🪙',kw:'耐心·投资·回报',t:'数字七的发展阶段：耐心、投资、回报。'},
+  '钱币八':{id:72,s:'pentacles',i:'🪙',kw:'技能·勤奋·精通',t:'数字八的发展阶段：技能、勤奋、精通。'},
+  '钱币九':{id:73,s:'pentacles',i:'🪙',kw:'富足·独立·享受',t:'数字九的发展阶段：富足、独立、享受。'},
+  '钱币十':{id:74,s:'pentacles',i:'🪙',kw:'财富·传承·家庭',t:'数字十的发展阶段：财富、传承、家庭。'},
+  '钱币侍者':{id:75,s:'pentacles',i:'🧑‍💼',kw:'新机会·学习·梦想',t:'学习、消息与初步尝试：新机会、学习、梦想。'},
+  '钱币骑士':{id:76,s:'pentacles',i:'🐎',kw:'勤奋·可靠·责任',t:'推进方式、行动节奏与过程：勤奋、可靠、责任。'},
+  '钱币王后':{id:77,s:'pentacles',i:'👸',kw:'务实·母性·滋养',t:'内在掌握、成熟表达与照顾：务实、母性、滋养。'},
+  '钱币国王':{id:78,s:'pentacles',i:'🤴',kw:'富裕·成功·安全',t:'外在掌握、责任与决策：富裕、成功、安全。'}
 };
 const TAROT_NAMES = Object.keys(TAROT_DB);
 
@@ -377,7 +505,7 @@ document.addEventListener('DOMContentLoaded',()=>{
         if(m.cat!==lastCat){const s=document.createElement('span');s.className='cat-sep';s.textContent=m.cat;tabsEl.appendChild(s);lastCat=m.cat}
         const tab=document.createElement('button');tab.className='tab'+(m.id===cur?' active':'');tab.dataset.id=m.id;tab.innerHTML=m.icon+' '+m.name;tab.onclick=()=>swTab(m.id);tabsEl.appendChild(tab);
         const p=document.createElement('div');p.className='panel'+(m.id===cur?' active':'');p.id='p-'+m.id;
-        let h=`<div class="sec-t" style="margin-top:0">${m.icon} ${m.name}</div><div class="sec-sub">${m.desc}</div><div class="divider"></div>`;
+        let h=`<div class="sec-t" style="margin-top:0">${m.icon} ${m.name}</div>${m.desc?`<div class="sec-sub">${m.desc}</div>`:''}<div class="divider"></div>`;
         if(m.fields.length){h+='<div class="form-wrap"><div class="fg">';m.fields.forEach(f=>{h+=`<div class="fi"><label>${f.label}</label>`;if(f.type==='select')h+=`<select id="${m.id}-${f.id}">${f.opts.map(o=>`<option value="${o.v}"${o.v===f.def?' selected':''}>${o.l}</option>`).join('')}</select>`;else if(f.type==='textarea')h+=`<textarea id="${m.id}-${f.id}" placeholder="${f.ph||''}" rows="2"></textarea>`;else h+=`<input type="${f.type}" id="${m.id}-${f.id}" placeholder="${f.ph||''}">`;h+='</div>'});h+=`</div><div class="act"><button class="act-btn" id="btn-${m.id}" onclick="doCalc('${m.id}')">${getLabel(m.id)}</button></div></div>`}
         else h+=`<div style="text-align:center;margin-bottom:20px"><button class="act-btn" id="btn-${m.id}" onclick="doCalc('${m.id}')" style="display:inline-block">${getLabel(m.id)}</button></div>`;
         h+=`<div class="ld" id="ld-${m.id}"><div class="ld-s"></div><span class="ld-t">${getLoadText(m.id)}</span></div><div class="res" id="res-${m.id}"></div>`;
@@ -398,11 +526,11 @@ function getForm(id){const m=MODS.find(x=>x.id===id),f={};m.fields.forEach(x=>{c
 async function doCalc(id){
     const m=MODS.find(x=>x.id===id),btn=document.getElementById('btn-'+id),ld=document.getElementById('ld-'+id),res=document.getElementById('res-'+id);
     btn.disabled=true;res.classList.remove('show');res.innerHTML='';ld.classList.add('show');
+    // 卡牌模块：走结构化抽牌 + 逐张翻牌流程
+    if(m.cards){return doDrawCards(id,btn,ld,res).finally(()=>btn.disabled=false)}
     const f=getForm(id),q=getQ(id);
-    // Use prompt endpoint with summary for AI interpretation
     const ep=m.promptEp||m.ep;
     const body=m.promptBody?m.promptBody(f,q):m.body(f);
-    // Add responseMode for prompt endpoints
     if(ep.includes('/prompt')&&!body.responseMode)body.responseMode='summary';
     try{
         const r=await fetch(EP+'?ep='+encodeURIComponent(ep),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -414,13 +542,122 @@ async function doCalc(id){
     finally{btn.disabled=false}
 }
 
-// AI interpretation button
+// ── 逐张抽牌（塔罗）───────────────────────────────
+const DRAW_STATE={}; // 每个模块保存本次抽牌的 seed / cards
+async function doDrawCards(id,btn,ld,res){
+    const m=MODS.find(x=>x.id===id),f=getForm(id),q=getQ(id);
+    // 用随机 seed 保证抽牌与后续 AI 解读可复现同一副牌
+    const seed='tl-'+Date.now()+'-'+Math.floor(Math.random()*1e6);
+    const body={spreadType:f.s||'three',responseMode:'summary',seed};
+    try{
+        const r=await fetch(EP+'?ep='+encodeURIComponent(m.ep),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const data=await r.json();
+        ld.classList.remove('show');
+        if(!data.ok)throw new Error(data.error?.message||'抽牌失败');
+        const cards=data.data?.cards||[];
+        if(!cards.length)throw new Error('未返回牌面');
+        DRAW_STATE[id]={seed,cards,question:q,picked:[],revealed:0};
+        renderDeckStage(id,q,cards);
+    }catch(e){ld.classList.remove('show');res.innerHTML=`<div class="prompt-box" style="text-align:center;color:#d06050">${e.message}</div>`;res.classList.add('show')}
+}
+
+const DECK_SIZE=78; // 标准塔罗牌库：22 大阿卡纳 + 56 小阿卡纳
+function renderDeckStage(id,q,cards){
+    const res=document.getElementById('res-'+id);
+    const st=DRAW_STATE[id];
+    const spread={1:['所指'],3:['过去','现在','未来'],5:['过去','现在','未来','建议','结果']}[cards.length]||cards.map((_,i)=>`第${i+1}位`);
+    let h=`<div class="res-time">${new Date().toLocaleString('zh-CN')}</div>`;
+    if(q)h+=`<div class="draw-q">所问：${escHtml(q)}</div>`;
+    h+=`<div class="deck-note">✦ 从下方牌库滑动挑选 <b>${cards.length}</b> 张 · 点击牌背 或 向上滑动抽出 · 已选 <b id="picked-${id}">0</b>/${cards.length}</div>`;
+    // 牌阵空槽位（选中的牌会落到这里）
+    h+=`<div class="slot-row" id="slots-${id}">`;
+    cards.forEach((c,i)=>{
+        h+=`<div class="slot" id="slot-${id}-${i}"><div class="slot-empty"><span class="se-ic">✦</span><span class="se-lb">${escHtml(spread[i]||`第${i+1}位`)}</span></div></div>`;
+    });
+    h+=`</div>`;
+    // 牌库：一排牌背，左右滑动
+    h+=`<div class="deck-wrap"><div class="deck-hint">◂ 左右滑动浏览牌库 ▸</div><div class="deck-scroll" id="deck-scroll-${id}"><div class="deck-row" id="deck-row-${id}">`;
+    st.deck=[];
+    for(let i=0;i<DECK_SIZE;i++){st.deck.push(false);h+=`<div class="deck-card" data-i="${i}" onclick="pickFromDeck('${id}',${i})" title="点击抽出"><div class="dc-back"><span class="dc-mark">✦</span><span class="dc-num">${String(i+1).padStart(2,'0')}</span></div></div>`}
+    h+=`</div></div></div>`;
+    h+=`<div class="draw-reading" id="reading-${id}"></div>`;
+    h+=`<div class="retry"><button class="retry-btn" onclick="doCalc('${id}')">重新抽牌</button>`;
+    if(MODS.find(x=>x.id===id).promptEp)h+=`<button class="ai-btn" id="ai-${id}" onclick="getAI('${id}')" style="display:none">🔮 AI 深度解读</button>`;
+    h+=`</div><div id="ai-box-${id}" style="display:none"></div>`;
+    res.innerHTML=h;res.classList.add('show');
+    bindDeckSwipe(id);
+    setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'start'}),120);
+}
+
+// 从牌库选中一张牌背 → 落到下一个空槽位并翻开
+function pickFromDeck(id,i){
+    const st=DRAW_STATE[id];if(!st||!st.deck)return;
+    if(st.deck[i])return;                       // 这张已被选走
+    if(st.revealed>=st.cards.length)return;     // 已抽够
+    st.deck[i]=true;
+    const dcEl=document.querySelector(`#deck-row-${id} .deck-card[data-i="${i}"]`);
+    if(dcEl)dcEl.classList.add('picked');
+    const k=st.revealed, c=st.cards[k];
+    const slot=document.getElementById(`slot-${id}-${k}`);
+    if(slot){slot.innerHTML=slotCardHtml(c,k,id);requestAnimationFrame(()=>{const el=document.getElementById(`sc-${id}-${k}`);if(el)el.classList.add('in')})}
+    st.revealed++;
+    const cnt=document.getElementById(`picked-${id}`);if(cnt)cnt.textContent=st.revealed;
+    if(st.revealed>=st.cards.length){
+        const ai=document.getElementById(`ai-${id}`);if(ai)ai.style.display='';
+        setTimeout(()=>{renderReading(id);const rd=document.getElementById(`reading-${id}`);if(rd)rd.scrollIntoView({behavior:'smooth',block:'nearest'})},520);
+    }
+}
+
+// 单张落位牌面 HTML（牌阵槽位内）
+function slotCardHtml(c,i,id){
+    const db=TAROT_DB[c.name]||{};
+    const suite=db.s||'major',icon=db.i||'🃏',kw=c.keywords?.join('·')||db.kw||'';
+    const pos=c.position||`第${i+1}位`;
+    const rev=!!c.reversed,num=c.id||db.id||'';
+    return `<div class="slot-card suite-${suite}" id="sc-${id}-${i}">
+      <div class="tcard-front${rev?' is-rev':''}">
+        <span class="tcf-num">${num}</span>
+        <span class="tcf-pos">${escHtml(pos)}</span>
+        <span class="tcf-icon">${icon}</span>
+        <span class="tcf-name">${escHtml(c.name)}</span>
+        <span class="tcf-kw">${escHtml(kw)}</span>
+        ${rev?'<span class="tcf-rev">逆位</span>':''}
+      </div>
+    </div>`;
+}
+
+// 绑定牌库手势：向上滑动某张牌背 = 抽出它
+function bindDeckSwipe(id){
+    const scroll=document.getElementById(`deck-scroll-${id}`);if(!scroll)return;
+    let sy=0,target=null;
+    scroll.addEventListener('touchstart',e=>{const t=e.touches[0];sy=t.clientY;target=document.elementFromPoint(t.clientX,t.clientY)?.closest('.deck-card')||null},{passive:true});
+    scroll.addEventListener('touchend',e=>{
+        const dy=e.changedTouches[0].clientY-sy;
+        if(dy<-46&&target&&!target.classList.contains('picked')){e.preventDefault();pickFromDeck(id,Number(target.dataset.i))}
+        target=null;
+    },{passive:false});
+}
+function renderReading(id){
+    const st=DRAW_STATE[id],el=document.getElementById(`reading-${id}`);if(!el||!st)return;
+    const spread={1:['所指'],3:['过去','现在','未来'],5:['过去','现在','未来','建议','结果']}[st.cards.length]||st.cards.map((_,i)=>`第${i+1}位`);
+    let h=`<div class="draw-reading-title">牌面解读</div><div class="ic-grid" style="grid-template-columns:repeat(${Math.min(st.cards.length,3)},1fr)">`;
+    st.cards.forEach((c,i)=>{
+        const db=TAROT_DB[c.name]||{};
+        const desc=rev=>rev?`${db.t||''}（逆位：能量受阻、内化或方向偏离，需反观其义。）`:`${db.t||''}`;
+        h+=`<div class="ic-card vis"><div class="ic-l"><div class="ip">${spread[i]}</div><div class="ii">${db.i||'🃏'}</div><div class="in">${escHtml(c.name)}</div></div><div class="ic-r"><div class="ik">${c.keywords?.join(' · ')||db.kw||''} ${c.reversed?'〔逆位〕':''}</div><div class="itxt">${desc(c.reversed)}</div></div></div>`;
+    });
+    h+=`</div>`;
+    el.innerHTML=h;
+}
+
+// AI interpretation button —— 携带相同 seed，保证解读与牌面一致
 async function getAI(id){
     const m=MODS.find(x=>x.id===id);if(!m.promptEp)return;
     const btn=document.getElementById('ai-'+id);if(btn){btn.disabled=true;btn.textContent='AI 解读中…'}
     const f=getForm(id),q=getQ(id)||'请对此做详细解读';
     const body=m.promptBody?m.promptBody(f,q):{...m.body(f),question:q,responseMode:'summary'};
     if(!body.responseMode)body.responseMode='summary';
+    if(DRAW_STATE[id]?.seed)body.seed=DRAW_STATE[id].seed; // 复现同一副牌
     try{
         const r=await fetch(EP+'?ep='+encodeURIComponent(m.promptEp),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
         const data=await r.json();
